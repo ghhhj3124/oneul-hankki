@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘한끼 · 챌린지·웰니스 신청서</title>
+<style>
+:root {
+  --bg: #EEF6FF;
+  --card: #FFFFFF;
+  --field: #F4F9FF;
+  --ink: #1F2937;
+  --ink-muted: #6B7280;
+  --primary: #3B9AE1;
+  --primary-dark: #2980C4;
+  --primary-soft: #EAF4FF;
+  --req: #2563EB;
+  --border: rgba(59, 154, 225, 0.16);
+  --shadow: 0 4px 18px rgba(31, 41, 55, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+h1, h2, .jua {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-top {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-title span {
+  color: var(--primary);
+}
+
+.header-sub {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1F2937;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.header-progress {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 18px 10px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.progress-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #DCEBFA;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 16.666%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+/* Layout */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.step-title {
+  font-size: 25px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 2px 2px 4px;
+}
+
+.step-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 0 2px 12px;
+}
+
+/* Cards */
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 15px 14px;
+  margin-bottom: 10px;
+}
+
+.q-label {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.q-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.req {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--req);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+
+.opt-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+/* Inputs */
+.input-box {
+  position: relative;
+  margin-top: 8px;
+}
+
+.input-box input,
+.input-box textarea {
+  width: 100%;
+  border: 1.5px solid #D6E6F7;
+  border-radius: 12px;
+  background: var(--field);
+  padding: 12px 13px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+  color: #9CA3AF;
+  font-size: 14px;
+}
+
+.input-box input:focus,
+.input-box textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #FFFFFF;
+}
+
+.input-box textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.input-box input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.input-box input[type="number"]::-webkit-outer-spin-button,
+.input-box input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-box.has-unit input {
+  padding-right: 38px;
+}
+
+.unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.mini-field {
+  min-width: 0;
+}
+
+.mini-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.mini-field .input-box {
+  margin-top: 0;
+}
+
+.mini-field .input-box input {
+  padding: 11px 10px;
+  font-size: 16px;
+}
+
+.mini-field .input-box.has-unit input {
+  padding-right: 28px;
+}
+
+.mini-field .unit {
+  right: 8px;
+  font-size: 11.5px;
+}
+
+/* Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.chips.col {
+  flex-direction: column;
+}
+
+.chips.col .chip {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #D6E6F7;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
+}
+
+.chip.sm {
+  min-height: 42px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(59, 154, 225, 0.24);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
+/* Question rows inside a card */
+.q-row + .q-row {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px dashed #DCEBFA;
+}
+
+.q-label + .q-row {
+  margin-top: 11px;
+}
+
+.q-sub + .q-row {
+  margin-top: 10px;
+}
+
+.row-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Optional details card */
+.more-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.more-card summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 54px;
+  padding: 15px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.more-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-arrow {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+
+.more-card[open] .more-arrow {
+  transform: rotate(180deg);
+}
+
+.more-body {
+  padding: 0 14px 15px;
+}
+
+.more-body .q-row {
+  margin-top: 12px;
+}
+
+.notice-soft {
+  background: var(--primary-soft);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.5;
+}
+
+.addr-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.addr-row .input-box {
+  margin-top: 8px;
+}
+
+.addr-row + .input-box {
+  margin-top: 8px;
+}
+
+/* Consent */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.check-row input {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.privacy-toggle {
+  margin-top: 4px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 6px 0;
+  min-height: 36px;
+}
+
+.privacy-detail {
+  display: none;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--field);
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.privacy-detail.show {
+  display: block;
+}
+
+/* Buttons */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-prev,
+.btn-next,
+.btn-submit {
+  min-height: 52px;
+  border-radius: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+
+.btn-prev:active,
+.btn-next:active,
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.btn-prev {
+  flex: 1;
+  border: 1.5px solid #D6E6F7;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.btn-next {
+  flex: 2.2;
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(59, 154, 225, 0.24);
+}
+
+.btn-submit {
+  flex: 2.2;
+  min-height: 54px;
+  border: none;
+  background: #FEE500;
+  color: #191919;
+  font-size: 15.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error-msg {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FEE2E2;
+  color: #B91C1C;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.error-msg.show {
+  display: block;
+}
+
+/* Helper + SMS fallback */
+.helper-note {
+  margin: 12px 4px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.helper-note a {
+  color: var(--primary-dark);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.sms-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--primary);
+  background: #FFFFFF;
+  color: var(--primary-dark);
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.kakao-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 10px;
+  border-radius: 14px;
+  background: #FEE500;
+  color: #191919;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Done box */
+.done-box {
+  display: none;
+  margin-top: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--primary);
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+}
+
+.done-box.show {
+  display: block;
+}
+
+.done-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.done-desc {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+/* Summary preview */
+.summary-card {
+  margin-top: 12px;
+}
+
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.copy-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copy-btn:active {
+  transform: scale(0.97);
+}
+
+.summary-text {
+  margin-top: 10px;
+  background: var(--field);
+  border: 1px dashed #BFDBFE;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #374151;
+  white-space: pre-line;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Footer */
+.footer {
+  max-width: 520px;
+  margin: 22px auto 0;
+  padding: 0 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.footer strong {
+  color: var(--primary);
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand-title">오늘<span>한끼</span></div>
+    <div class="header-sub">챌린지·웰니스 신청서</div>
+  </div>
+  <div class="header-progress">
+    <div class="progress-head">
+      <span id="stepTitleBar">기본 정보 &amp; 프로그램</span>
+      <span class="progress-count" id="stepCountBar">1 / 6</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1단계 · 기본 정보 & 프로그램 -->
+  <section class="step active" id="step1">
+    <h2 class="step-title">반가워요! 👋</h2>
+    <p class="step-desc">누르고 적으면 1분이면 끝나요. 이름과 연락처만 꼭 적어주세요!</p>
+
+    <div class="q-card">
+      <div class="q-label">어떤 걸 원하시나요?</div>
+      <div class="chips col" data-q="program" data-mode="single" data-required="1">
+        <button type="button" class="chip selected" onclick="pick(this)">🔥 3일 체험패키지 (39,000원)</button>
+        <button type="button" class="chip" onclick="pick(this)">✨ 10일 체험패키지 (119,000원)</button>
+        <button type="button" class="chip" onclick="pick(this)">💼 부업으로 월 50만 원 벌기 문의</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">이름 <span class="req">필수</span></div>
+      <div class="input-box">
+        <input id="fName" type="text" placeholder="예: 홍길동" autocomplete="name">
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">연락처 <span class="req">필수</span></div>
+      <div class="input-box">
+        <input id="fPhone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">사는 지역 <span class="opt-tag">선택</span></div>
+      <div class="input-box">
+        <input id="fRegion" type="text" placeholder="예: 서울 강남구 / 부산 기장">
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">나이 · 성별 · 직업 <span class="opt-tag">선택</span></div>
+      <p class="q-sub">눌러서 골라 주세요. 안 골라도 괜찮아요.</p>
+      <div class="q-row">
+        <div class="row-label">나이</div>
+        <div class="chips" data-q="age" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">20대</button>
+          <button type="button" class="chip sm" onclick="pick(this)">30대</button>
+          <button type="button" class="chip sm" onclick="pick(this)">40대</button>
+          <button type="button" class="chip sm" onclick="pick(this)">50대</button>
+          <button type="button" class="chip sm" onclick="pick(this)">60대 이상</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">성별</div>
+        <div class="chips" data-q="gender" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">여성</button>
+          <button type="button" class="chip sm" onclick="pick(this)">남성</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">직업</div>
+        <div class="input-box">
+          <input id="fJob" type="text" placeholder="예: 회사원 / 주부 / 자영업">
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg" id="err1"></div>
+    <div class="nav-row">
+      <button type="button" class="btn-next" onclick="nextStep(1)">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 2단계 · 지금 내 몸 & 건강 상태 -->
+  <section class="step" id="step2">
+    <h2 class="step-title">지금 내 몸은? 📏</h2>
+    <p class="step-desc">숫자는 칸에 적고, 해당되는 건 눌러주세요. 비워둬도 괜찮아요.</p>
+
+    <div class="q-card">
+      <div class="q-label">키 · 몸무게 <span class="opt-tag">선택</span></div>
+      <div class="three-grid">
+        <div class="mini-field">
+          <label for="fHeight">키</label>
+          <div class="input-box has-unit">
+            <input id="fHeight" type="number" inputmode="decimal" placeholder="163">
+            <span class="unit">cm</span>
+          </div>
+        </div>
+        <div class="mini-field">
+          <label for="fWeight">현재 체중</label>
+          <div class="input-box has-unit">
+            <input id="fWeight" type="number" inputmode="decimal" placeholder="65">
+            <span class="unit">kg</span>
+          </div>
+        </div>
+        <div class="mini-field">
+          <label for="fTarget">목표 체중</label>
+          <div class="input-box has-unit">
+            <input id="fTarget" type="number" inputmode="decimal" placeholder="55">
+            <span class="unit">kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">최근 6개월 체중 변화</div>
+      <div class="chips" data-q="weightChange" data-mode="single">
+        <button type="button" class="chip sm" onclick="pick(this)">5kg 이상 증가</button>
+        <button type="button" class="chip sm" onclick="pick(this)">3~5kg 증가</button>
+        <button type="button" class="chip sm" onclick="pick(this)">큰 변화 없음</button>
+        <button type="button" class="chip sm" onclick="pick(this)">조금 감소했다</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">현재 체형·건강 상태 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips" data-q="bodyState" data-mode="multi" data-exclusive="특별한 문제 없음">
+        <button type="button" class="chip sm" onclick="pick(this)">체중이 늘고 있다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">복부지방이 신경 쓰인다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">쉽게 피로를 느낀다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">아침에 개운하지 않다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">식후 졸림이 있다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">소화가 잘 안 된다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">피부 트러블이 있다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">특별한 문제 없음</button>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-prev" onclick="goStep(1)">← 이전</button>
+      <button type="button" class="btn-next" onclick="goStep(3)">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 3단계 · 식습관 & 생활 리듬 -->
+  <section class="step" id="step3">
+    <h2 class="step-title">식습관 &amp; 생활 리듬 🌿</h2>
+    <p class="step-desc">평소와 가장 가까운 걸 톡톡 눌러주세요. 건너뛰어도 괜찮아요.</p>
+
+    <div class="q-card">
+      <div class="q-label">🍚 식사</div>
+      <div class="q-row">
+        <div class="row-label">하루 식사 횟수</div>
+        <div class="chips" data-q="mealCount" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">1회</button>
+          <button type="button" class="chip sm" onclick="pick(this)">2회</button>
+          <button type="button" class="chip sm" onclick="pick(this)">3회</button>
+          <button type="button" class="chip sm" onclick="pick(this)">불규칙</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">아침 식사</div>
+        <div class="chips" data-q="breakfast" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">규칙적</button>
+          <button type="button" class="chip sm" onclick="pick(this)">가끔</button>
+          <button type="button" class="chip sm" onclick="pick(this)">거의 안 먹음</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">야식 빈도</div>
+        <div class="chips" data-q="lateSnack" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">거의 없음</button>
+          <button type="button" class="chip sm" onclick="pick(this)">가끔</button>
+          <button type="button" class="chip sm" onclick="pick(this)">잦음</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">외식 빈도</div>
+        <div class="chips" data-q="eatingOut" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">주 1회 이하</button>
+          <button type="button" class="chip sm" onclick="pick(this)">주 2~4회</button>
+          <button type="button" class="chip sm" onclick="pick(this)">거의 매일</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">물 섭취량</div>
+        <div class="chips" data-q="water" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">부족</button>
+          <button type="button" class="chip sm" onclick="pick(this)">보통</button>
+          <button type="button" class="chip sm" onclick="pick(this)">많음</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">😴 수면 · 활동</div>
+      <div class="q-row">
+        <div class="row-label">평균 수면 시간</div>
+        <div class="chips" data-q="sleep" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">5시간 이하</button>
+          <button type="button" class="chip sm" onclick="pick(this)">6~7시간</button>
+          <button type="button" class="chip sm" onclick="pick(this)">8시간 이상</button>
+          <button type="button" class="chip sm" onclick="pick(this)">불규칙</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">운동 빈도</div>
+        <div class="chips" data-q="exercise" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">거의 안 함</button>
+          <button type="button" class="chip sm" onclick="pick(this)">주 1~2회</button>
+          <button type="button" class="chip sm" onclick="pick(this)">주 3회 이상</button>
+          <button type="button" class="chip sm" onclick="pick(this)">매일</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">하루 평균 활동량</div>
+        <div class="chips" data-q="activity" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">적음</button>
+          <button type="button" class="chip sm" onclick="pick(this)">보통</button>
+          <button type="button" class="chip sm" onclick="pick(this)">많음</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">⚡ 컨디션</div>
+      <div class="q-row">
+        <div class="row-label">하루 에너지 수준</div>
+        <div class="chips" data-q="energy" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">낮음</button>
+          <button type="button" class="chip sm" onclick="pick(this)">보통</button>
+          <button type="button" class="chip sm" onclick="pick(this)">좋음</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">스트레스 수준</div>
+        <div class="chips" data-q="stress" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">높음</button>
+          <button type="button" class="chip sm" onclick="pick(this)">보통</button>
+          <button type="button" class="chip sm" onclick="pick(this)">낮음</button>
+        </div>
+      </div>
+      <div class="q-row">
+        <div class="row-label">변비 여부</div>
+        <div class="chips" data-q="constipation" data-mode="single">
+          <button type="button" class="chip sm" onclick="pick(this)">없다</button>
+          <button type="button" class="chip sm" onclick="pick(this)">가끔 있다</button>
+          <button type="button" class="chip sm" onclick="pick(this)">자주 있다</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-prev" onclick="goStep(2)">← 이전</button>
+      <button type="button" class="btn-next" onclick="goStep(4)">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 4단계 · 목표 & 라이프 관심사 -->
+  <section class="step" id="step4">
+    <h2 class="step-title">목표 &amp; 라이프 관심사 🎯</h2>
+    <p class="step-desc">해당되는 것만 눌러주세요. 여러 개 골라도 좋아요.</p>
+
+    <div class="q-card">
+      <div class="q-label">원하는 목표 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips" data-q="goals" data-mode="multi">
+        <button type="button" class="chip sm" onclick="pick(this)">체중 감량</button>
+        <button type="button" class="chip sm" onclick="pick(this)">체중 관리(근육·라인)</button>
+        <button type="button" class="chip sm" onclick="pick(this)">에너지 증가</button>
+        <button type="button" class="chip sm" onclick="pick(this)">숙면</button>
+        <button type="button" class="chip sm" onclick="pick(this)">건강 개선</button>
+        <button type="button" class="chip sm" onclick="pick(this)">피부 개선</button>
+        <button type="button" class="chip sm" onclick="pick(this)">식습관 개선</button>
+        <button type="button" class="chip sm" onclick="pick(this)">혈당 관리</button>
+        <button type="button" class="chip sm" onclick="pick(this)">유전자 검사</button>
+        <button type="button" class="chip sm" onclick="pick(this)">지속적 코칭</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">지금까지 해본 다이어트 방식 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips col" data-q="dietHistory" data-mode="multi" data-exclusive="제대로 해본 적 없다">
+        <button type="button" class="chip" onclick="pick(this)">혼자 해봤다</button>
+        <button type="button" class="chip" onclick="pick(this)">PT 또는 프로그램 도움을 받아봤다</button>
+        <button type="button" class="chip" onclick="pick(this)">병원 다이어트, 약을 해봤다</button>
+        <button type="button" class="chip" onclick="pick(this)">제대로 해본 적 없다</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">가장 어려웠던 점 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips" data-q="dietHard" data-mode="multi">
+        <button type="button" class="chip sm" onclick="pick(this)">식단 조절</button>
+        <button type="button" class="chip sm" onclick="pick(this)">운동 지속</button>
+        <button type="button" class="chip sm" onclick="pick(this)">혼자 하다 포기</button>
+        <button type="button" class="chip sm" onclick="pick(this)">요요</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">라이프 업그레이드 관심 <span class="opt-tag">선택</span></div>
+      <p class="q-sub">현재 일·소득·삶의 균형을 점검해 보고 싶다면, 가장 관심 있는 분야를 하나 골라주세요.</p>
+      <div class="chips" data-q="lifeInterest" data-mode="single">
+        <button type="button" class="chip sm" onclick="pick(this)">체중 관리</button>
+        <button type="button" class="chip sm" onclick="pick(this)">시간의 자유</button>
+        <button type="button" class="chip sm" onclick="pick(this)">활력 있는 라이프 스타일</button>
+        <button type="button" class="chip sm" onclick="pick(this)">부가수입 만들기</button>
+        <button type="button" class="chip sm" onclick="pick(this)">자기 계발</button>
+        <button type="button" class="chip sm" onclick="pick(this)">먼저 이야기 들어보고 싶다</button>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-prev" onclick="goStep(3)">← 이전</button>
+      <button type="button" class="btn-next" onclick="goStep(5)">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 5단계 · 건강 확인 -->
+  <section class="step" id="step5">
+    <h2 class="step-title">건강 확인 🩺</h2>
+    <p class="step-desc">안전하고 알맞은 맞춤 안내를 위해 확인해요. 해당되는 것만 눌러주세요.</p>
+
+    <div class="q-card">
+      <div class="q-label">병원에서 진단받은 질환 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips" data-q="diseases" data-mode="multi" data-exclusive="없다">
+        <button type="button" class="chip sm" onclick="pick(this)">없다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">당뇨</button>
+        <button type="button" class="chip sm" onclick="pick(this)">고혈압</button>
+        <button type="button" class="chip sm" onclick="pick(this)">갑상선 질환</button>
+        <button type="button" class="chip sm" onclick="pick(this)">신장 질환</button>
+        <button type="button" class="chip sm" onclick="pick(this)">기타</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">현재 복용 중인 약</div>
+      <div class="chips" data-q="meds" data-mode="single">
+        <button type="button" class="chip sm" onclick="pick(this)">없다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">있다</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">식품 알레르기 <span class="opt-tag">복수 선택</span></div>
+      <div class="chips" data-q="allergies" data-mode="multi" data-exclusive="없다">
+        <button type="button" class="chip sm" onclick="pick(this)">없다</button>
+        <button type="button" class="chip sm" onclick="pick(this)">대두</button>
+        <button type="button" class="chip sm" onclick="pick(this)">유제품</button>
+        <button type="button" class="chip sm" onclick="pick(this)">기타</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">임신·수유 여부</div>
+      <div class="chips" data-q="pregnancy" data-mode="single">
+        <button type="button" class="chip sm" onclick="pick(this)">해당 없음</button>
+        <button type="button" class="chip sm" onclick="pick(this)">임신 중</button>
+        <button type="button" class="chip sm" onclick="pick(this)">수유 중</button>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-prev" onclick="goStep(4)">← 이전</button>
+      <button type="button" class="btn-next" onclick="goStep(6)">다음 →</button>
+    </div>
+  </section>
+
+  <!-- 6단계 · 신청 마무리 -->
+  <section class="step" id="step6">
+    <h2 class="step-title">거의 다 왔어요! 🔥</h2>
+    <p class="step-desc">마지막이에요. 연락 방법과 동의만 확인해 주세요.</p>
+
+    <div class="q-card">
+      <div class="q-label">참여 의지</div>
+      <div class="chips" data-q="willingness" data-mode="single">
+        <button type="button" class="chip sm" onclick="pick(this)">적극 참여할게요! 💪</button>
+        <button type="button" class="chip sm" onclick="pick(this)">더 고민해볼게요</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">어떻게 연락받고 싶으세요? <span class="req">필수</span></div>
+      <div class="chips" data-q="contactMethod" data-mode="single" data-required="1">
+        <button type="button" class="chip sm" onclick="pick(this)">💬 카톡으로</button>
+        <button type="button" class="chip sm" onclick="pick(this)">📱 문자로</button>
+        <button type="button" class="chip sm" onclick="pick(this)">📞 통화로</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">연락 편한 시간 <span class="opt-tag">선택</span></div>
+      <div class="input-box">
+        <input id="fTime" type="text" placeholder="예: 평일 저녁 8시 이후, 주말 오전">
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">각오 한마디 <span class="opt-tag">선택</span></div>
+      <div class="input-box">
+        <textarea id="fWord" placeholder="예: 이번엔 진짜 뱃살 빼볼게요!"></textarea>
+      </div>
+    </div>
+
+    <details class="more-card">
+      <summary>
+        <span>🧾 체험 신청 시 선택 입력 <span class="opt-tag">입금자명 · 배송 주소</span></span>
+        <span class="more-arrow">▾</span>
+      </summary>
+      <div class="more-body">
+        <div class="notice-soft">💌 입금 계좌는 신청 확인 후 오늘한끼 코치가 직접 안내드려요.</div>
+        <div class="q-row">
+          <div class="row-label">입금자명</div>
+          <div class="input-box">
+            <input id="fDepositor" type="text" placeholder="입금하실 분 성함">
+          </div>
+        </div>
+        <div class="q-row">
+          <div class="row-label">제품발송 주소</div>
+          <div class="addr-row">
+            <div class="input-box">
+              <input id="fZip" type="text" inputmode="numeric" placeholder="우편번호">
+            </div>
+            <div class="input-box">
+              <input id="fAddr" type="text" placeholder="주소">
+            </div>
+          </div>
+          <div class="input-box">
+            <input id="fAddrDetail" type="text" placeholder="동·호수">
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="q-card">
+      <label class="check-row">
+        <input id="chkPrivacy" type="checkbox">
+        <span>개인정보 수집 및 이용에 동의해요 <span class="req">필수</span></span>
+      </label>
+      <button type="button" class="privacy-toggle" onclick="togglePrivacy()">▶ 자세히 보기</button>
+      <div class="privacy-detail" id="privacyDetail">
+        수집 항목: 이름, 연락처, 거주 지역, 나이·성별·직업, 신체·건강·생활습관 응답, 입금자명, 배송 주소<br>
+        이용 목적: 1:1 웰니스 상담, 챌린지·체험 프로그램 안내 및 제품 발송<br>
+        보유 기간: 상담 및 체험 종료 후 지체 없이 파기합니다.
+      </div>
+    </div>
+
+    <div class="error-msg" id="err6"></div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-prev" onclick="goStep(5)">← 이전</button>
+      <button type="button" class="btn-submit" id="submitBtn" onclick="submitForm()">💬 신청 내용 전송하고 카톡 열기</button>
+    </div>
+
+    <p class="helper-note">
+      카톡이 열리지 않으면 아래 <strong>신청 요약</strong>을 복사해서 카톡 또는 문자(<a href="sms:01091556023">010-9155-6023</a>)로 보내주세요.
+    </p>
+    <a class="sms-btn" href="sms:01091556023">📱 문자로 보내기 (010-9155-6023)</a>
+
+    <div class="done-box" id="doneBox">
+      <div class="done-title" id="doneTitle">신청이 접수되었어요! 🎉</div>
+      <p class="done-desc" id="doneMsg"></p>
+      <a class="kakao-btn" href="https://open.kakao.com/o/sjZBrY1i" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 다시 열기</a>
+      <a class="sms-btn" href="sms:01091556023">📱 문자로 보내기 (010-9155-6023)</a>
+    </div>
+
+    <div class="q-card summary-card">
+      <div class="summary-head">
+        <div class="q-label">신청 요약 미리보기</div>
+        <button type="button" class="copy-btn" id="copyBtn" onclick="copyPreview()">📋 복사</button>
+      </div>
+      <div class="summary-text" id="summaryText"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>오늘한끼</strong> · 입력하신 정보는 상담 및 체험 안내 목적으로만 사용됩니다.
+</footer>
+
+<script>
+var stepTitles = [
+  '기본 정보 & 프로그램',
+  '지금 내 몸 & 건강 상태',
+  '식습관 & 생활 리듬',
+  '목표 & 라이프 관심사',
+  '건강 확인',
+  '신청 마무리'
+];
+
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWAm6JP_DLwbTvi1S2aaSPVsJn28ei4kQrq1Plnv843BeZcj-dQ_h_1nNhA7Y8rKU/exec';
+var KAKAO_URL = 'https://open.kakao.com/o/sjZBrY1i';
+var SMS_NUMBER = '010-9155-6023';
+
+var submitting = false;
+
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(function (s) {
+    s.classList.remove('active');
+  });
+  document.getElementById('step' + n).classList.add('active');
+  document.getElementById('stepTitleBar').textContent = stepTitles[n - 1];
+  document.getElementById('stepCountBar').textContent = n + ' / 6';
+  document.getElementById('progressFill').style.width = ((n / 6) * 100) + '%';
+  if (n === 6) updateSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextStep(n) {
+  if (n === 1) {
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    if (!name || !phone) {
+      showErr('err1', '이름과 연락처를 입력해 주세요.');
+      return;
+    }
+    hideErr('err1');
+  }
+  goStep(n + 1);
+}
+
+function showErr(id, msg) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function hideErr(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('show');
+}
+
+function pick(btn) {
+  var group = btn.parentElement;
+  var mode = group.getAttribute('data-mode');
+  if (mode === 'single') {
+    var was = btn.classList.contains('selected');
+    var required = group.getAttribute('data-required') === '1';
+    if (was && !required) {
+      btn.classList.remove('selected');
+    } else {
+      group.querySelectorAll('.chip.selected').forEach(function (c) {
+        c.classList.remove('selected');
+      });
+      btn.classList.add('selected');
+    }
+  } else {
+    var ex = group.getAttribute('data-exclusive');
+    var isEx = ex && btn.textContent.trim() === ex;
+    if (isEx) {
+      var wasEx = btn.classList.contains('selected');
+      group.querySelectorAll('.chip.selected').forEach(function (c) {
+        c.classList.remove('selected');
+      });
+      if (!wasEx) btn.classList.add('selected');
+    } else {
+      btn.classList.toggle('selected');
+      if (btn.classList.contains('selected') && ex) {
+        group.querySelectorAll('.chip.selected').forEach(function (c) {
+          if (c !== btn && c.textContent.trim() === ex) c.classList.remove('selected');
+        });
+      }
+    }
+  }
+  updateSummary();
+}
+
+function getPicked(qName) {
+  var group = document.querySelector('.chips[data-q="' + qName + '"]');
+  if (!group) return '-';
+  var arr = [];
+  group.querySelectorAll('.chip.selected').forEach(function (c) {
+    arr.push(c.textContent.trim());
+  });
+  return arr.length ? arr.join(', ') : '-';
+}
+
+function val(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function personInfoText() {
+  var parts = [];
+  var age = getPicked('age');
+  var gender = getPicked('gender');
+  var job = val('fJob');
+  if (age !== '-') parts.push(age);
+  if (gender !== '-') parts.push(gender);
+  if (job) parts.push(job);
+  return parts.length ? parts.join(' / ') : '-';
+}
+
+function bodySizeText() {
+  var h = val('fHeight');
+  var w = val('fWeight');
+  var t = val('fTarget');
+  if (!h && !w && !t) return '-';
+  return (h ? h + 'cm' : '-') + ' / ' + (w ? w + 'kg' : '-') + ' / ' + (t ? t + 'kg' : '-');
+}
+
+function addressText() {
+  var zip = val('fZip');
+  var addr = val('fAddr');
+  var detail = val('fAddrDetail');
+  if (!zip && !addr && !detail) return '-';
+  var s = '';
+  if (zip) s += '(우편번호 ' + zip + ') ';
+  if (addr) s += addr;
+  if (detail) s += ' ' + detail;
+  return s.trim();
+}
+
+function countChecks() {
+  var n = 0;
+  document.querySelectorAll('.chips[data-q]').forEach(function (g) {
+    var q = g.getAttribute('data-q');
+    if (q === 'program' || q === 'contactMethod') return;
+    n += g.querySelectorAll('.chip.selected').length;
+  });
+  return n;
+}
+
+function buildSummary() {
+  var L = [];
+  L.push('[오늘한끼 챌린지·웰니스 신청서]');
+  L.push('');
+  L.push('1. 기본 정보 & 프로그램');
+  L.push('· 프로그램/문의: ' + getPicked('program'));
+  L.push('· 이름: ' + (val('fName') || '-'));
+  L.push('· 연락처: ' + (val('fPhone') || '-'));
+  L.push('· 사는 지역: ' + (val('fRegion') || '-'));
+  L.push('· 나이/성별/직업: ' + personInfoText());
+  L.push('');
+  L.push('2. 지금 내 몸 & 건강 상태');
+  L.push('· 키/현재 체중/목표 체중: ' + bodySizeText());
+  L.push('· 최근 6개월 체중 변화: ' + getPicked('weightChange'));
+  L.push('· 현재 체형·건강 상태: ' + getPicked('bodyState'));
+  L.push('');
+  L.push('3. 식습관 & 생활 리듬');
+  L.push('· 하루 식사 횟수: ' + getPicked('mealCount'));
+  L.push('· 아침 식사: ' + getPicked('breakfast'));
+  L.push('· 야식 빈도: ' + getPicked('lateSnack'));
+  L.push('· 외식 빈도: ' + getPicked('eatingOut'));
+  L.push('· 물 섭취량: ' + getPicked('water'));
+  L.push('· 평균 수면 시간: ' + getPicked('sleep'));
+  L.push('· 운동 빈도: ' + getPicked('exercise'));
+  L.push('· 하루 평균 활동량: ' + getPicked('activity'));
+  L.push('· 하루 에너지 수준: ' + getPicked('energy'));
+  L.push('· 스트레스 수준: ' + getPicked('stress'));
+  L.push('· 변비 여부: ' + getPicked('constipation'));
+  L.push('');
+  L.push('4. 목표 & 라이프 관심사');
+  L.push('· 원하는 목표: ' + getPicked('goals'));
+  L.push('· 해본 다이어트 방식: ' + getPicked('dietHistory'));
+  L.push('· 가장 어려웠던 점: ' + getPicked('dietHard'));
+  L.push('· 라이프 업그레이드 관심: ' + getPicked('lifeInterest'));
+  L.push('');
+  L.push('5. 건강 확인');
+  L.push('· 병원 진단 질환: ' + getPicked('diseases'));
+  L.push('· 복용 중인 약: ' + getPicked('meds'));
+  L.push('· 식품 알레르기: ' + getPicked('allergies'));
+  L.push('· 임신·수유 여부: ' + getPicked('pregnancy'));
+  L.push('');
+  L.push('6. 신청 마무리');
+  L.push('· 참여 의지: ' + getPicked('willingness'));
+  L.push('· 연락 방법: ' + getPicked('contactMethod'));
+  L.push('· 연락 편한 시간: ' + (val('fTime') || '-'));
+  L.push('· 각오 한마디: ' + (val('fWord') || '-'));
+  L.push('· 입금자명: ' + (val('fDepositor') || '-'));
+  L.push('· 제품발송 주소: ' + addressText());
+  return L.join('\n');
+}
+
+function updateSummary() {
+  var box = document.getElementById('summaryText');
+  if (box) box.textContent = buildSummary();
+}
+
+function togglePrivacy() {
+  document.getElementById('privacyDetail').classList.toggle('show');
+}
+
+function copyPreview() {
+  var text = buildSummary();
+  var btn = document.getElementById('copyBtn');
+  function ok() {
+    btn.textContent = '✓ 복사됐어요';
+    setTimeout(function () { btn.textContent = '📋 복사'; }, 1800);
+  }
+  function fail() {
+    btn.textContent = '길게 눌러 복사';
+    setTimeout(function () { btn.textContent = '📋 복사'; }, 2200);
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(fail);
+    } else {
+      fail();
+    }
+  } catch (e) {
+    fail();
+  }
+}
+
+function submitForm() {
+  if (submitting) return;
+  var name = val('fName');
+  var phone = val('fPhone');
+  var contact = getPicked('contactMethod');
+  var agree = document.getElementById('chkPrivacy').checked;
+
+  if (!name || !phone) {
+    hideErr('err6');
+    goStep(1);
+    showErr('err1', '이름과 연락처를 입력해 주세요.');
+    return;
+  }
+  if (contact === '-' || !agree) {
+    showErr('err6', '연락 방법을 고르고 개인정보 수집 및 이용에 동의해 주세요.');
+    return;
+  }
+  hideErr('err6');
+
+  var summary = buildSummary();
+  var countText = '총 ' + countChecks() + '개';
+  var payload = {
+    name: name,
+    phone: phone,
+    program: getPicked('program'),
+    count: countText,
+    items: summary,
+    checkCount: countText,
+    checks: summary
+  };
+
+  // 1) 신청 요약 복사 (탭한 순간 바로 시작)
+  var copyPromise;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      copyPromise = navigator.clipboard.writeText(summary).then(function () { return true; }).catch(function () { return false; });
+    } else {
+      copyPromise = Promise.resolve(false);
+    }
+  } catch (e) {
+    copyPromise = Promise.resolve(false);
+  }
+
+  // 2) Apps Script로 신청 내용 POST
+  var postPromise;
+  try {
+    postPromise = fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () { return true; }).catch(function () { return false; });
+  } catch (e) {
+    postPromise = Promise.resolve(false);
+  }
+
+  // 3) 카카오톡 오픈채팅 열기 (탭한 순간에 바로 열어야 팝업 차단을 피해요)
+  var kakaoWin = null;
+  try {
+    kakaoWin = window.open(KAKAO_URL, '_blank');
+    if (kakaoWin) {
+      try { kakaoWin.opener = null; } catch (e) {}
+    }
+  } catch (e) {}
+
+  submitting = true;
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '전송 중...';
+
+  Promise.all([copyPromise, postPromise]).then(function (res) {
+    var copied = res[0];
+    var posted = res[1];
+    submitting = false;
+    btn.disabled = false;
+    btn.textContent = '💬 신청 내용 전송하고 카톡 열기';
+    updateSummary();
+
+    var title = document.getElementById('doneTitle');
+    var msg = document.getElementById('doneMsg');
+    var parts = [];
+    if (posted) {
+      title.textContent = '신청이 접수되었어요! 🎉';
+      parts.push('신청 내용이 저장되었어요.');
+    } else {
+      title.textContent = '신청 내용을 정리했어요';
+      parts.push('자동 접수 연결이 잠시 원활하지 않았어요. 아래 신청 요약을 꼭 카톡이나 문자(' + SMS_NUMBER + ')로 보내주세요.');
+    }
+    if (copied) {
+      parts.push('신청 요약이 복사되었어요.');
+    } else {
+      parts.push('복사가 안 됐다면 아래 신청 요약을 길게 눌러 복사해 주세요.');
+    }
+    if (kakaoWin) {
+      parts.push('열린 카카오톡 오픈채팅에 붙여넣어 보내주시면 확인 후 연락드릴게요.');
+    } else {
+      parts.push('카톡 창이 자동으로 열리지 않았으면 아래 버튼으로 오픈채팅을 열고 붙여넣어 보내주세요.');
+    }
+    msg.textContent = parts.join(' ');
+
+    var done = document.getElementById('doneBox');
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+document.addEventListener('input', updateSummary);
+
+updateSummary();
+</script>
+</body>
+</html>
