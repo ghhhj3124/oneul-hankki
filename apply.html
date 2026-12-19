@@ -1294,6 +1294,9 @@ function pick(btn) {
       }
     }
   }
+  if (group.getAttribute('data-q') === 'contactMethod' && group.querySelector('.chip.selected')) {
+    hideErr('err6');
+  }
   updateSummary();
 }
 
@@ -1450,6 +1453,8 @@ function submitForm() {
   }
   if (contact === '-' || !agree) {
     showErr('err6', '연락 방법을 고르고 개인정보 수집 및 이용에 동의해 주세요.');
+    var errBox = document.getElementById('err6');
+    if (errBox && errBox.scrollIntoView) errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
   hideErr('err6');
@@ -1541,7 +1546,14 @@ function submitForm() {
   });
 }
 
-document.addEventListener('input', updateSummary);
+document.addEventListener('input', function (e) {
+  if (e.target && (e.target.id === 'fName' || e.target.id === 'fPhone')) hideErr('err1');
+  updateSummary();
+});
+
+document.getElementById('chkPrivacy').addEventListener('change', function () {
+  if (this.checked) hideErr('err6');
+});
 
 updateSummary();
 </script>
