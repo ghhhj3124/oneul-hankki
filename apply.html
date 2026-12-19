@@ -582,36 +582,13 @@ h1, h2, .jua {
   display: block;
 }
 
-/* Helper + SMS fallback */
+/* Helper note */
 .helper-note {
   margin: 12px 4px 0;
   text-align: center;
   font-size: 12.5px;
   color: var(--ink-muted);
   line-height: 1.6;
-}
-
-.helper-note a {
-  color: var(--primary-dark);
-  font-weight: 800;
-  text-decoration: underline;
-}
-
-.sms-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 48px;
-  margin-top: 10px;
-  border-radius: 14px;
-  border: 1.5px solid var(--primary);
-  background: #FFFFFF;
-  color: var(--primary-dark);
-  font-size: 14.5px;
-  font-weight: 800;
-  text-decoration: none;
 }
 
 .kakao-btn {
@@ -1112,7 +1089,6 @@ h1, h2, .jua {
       <div class="q-label">어떻게 연락받고 싶으세요? <span class="req">필수</span></div>
       <div class="chips" data-q="contactMethod" data-mode="single" data-required="1">
         <button type="button" class="chip sm" onclick="pick(this)">💬 카톡으로</button>
-        <button type="button" class="chip sm" onclick="pick(this)">📱 문자로</button>
         <button type="button" class="chip sm" onclick="pick(this)">📞 통화로</button>
       </div>
     </div>
@@ -1182,15 +1158,13 @@ h1, h2, .jua {
     </div>
 
     <p class="helper-note">
-      카톡이 열리지 않으면 아래 <strong>신청 요약</strong>을 복사해서 카톡 또는 문자(<a href="sms:01091556023">010-9155-6023</a>)로 보내주세요.
+      카톡이 열리지 않으면 아래 <strong>신청 요약</strong>을 복사해서 카카오톡 오픈채팅으로 보내주세요.
     </p>
-    <a class="sms-btn" href="sms:01091556023">📱 문자로 보내기 (010-9155-6023)</a>
 
     <div class="done-box" id="doneBox">
       <div class="done-title" id="doneTitle">신청이 접수되었어요! 🎉</div>
       <p class="done-desc" id="doneMsg"></p>
       <a class="kakao-btn" href="https://open.kakao.com/o/sjZBrY1i" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 다시 열기</a>
-      <a class="sms-btn" href="sms:01091556023">📱 문자로 보내기 (010-9155-6023)</a>
     </div>
 
     <div class="q-card summary-card">
@@ -1220,7 +1194,6 @@ var stepTitles = [
 
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWAm6JP_DLwbTvi1S2aaSPVsJn28ei4kQrq1Plnv843BeZcj-dQ_h_1nNhA7Y8rKU/exec';
 var KAKAO_URL = 'https://open.kakao.com/o/sjZBrY1i';
-var SMS_NUMBER = '010-9155-6023';
 
 var submitting = false;
 
@@ -1526,7 +1499,7 @@ function submitForm() {
       parts.push('신청 내용이 저장되었어요.');
     } else {
       title.textContent = '신청 내용을 정리했어요';
-      parts.push('자동 접수 연결이 잠시 원활하지 않았어요. 아래 신청 요약을 꼭 카톡이나 문자(' + SMS_NUMBER + ')로 보내주세요.');
+      parts.push('자동 접수 연결이 잠시 원활하지 않았어요. 아래 신청 요약을 꼭 카카오톡 오픈채팅으로 보내주세요.');
     }
     if (copied) {
       parts.push('신청 요약이 복사되었어요.');
