@@ -1185,7 +1185,7 @@ h1, h2, .jua {
 
     <div class="nav-row">
       <button type="button" class="btn-prev" onclick="goStep(5)">← 이전</button>
-      <button type="button" class="btn-submit" id="submitBtn" onclick="submitForm()">💬 신청 내용 전송하고 카톡 열기</button>
+      <button type="button" class="btn-submit" id="submitBtn" onclick="submitForm()">💬 신청하고 카톡 열기</button>
     </div>
 
     <p class="helper-note">
@@ -1519,7 +1519,7 @@ function submitForm() {
     var posted = res[1];
     submitting = false;
     btn.disabled = false;
-    btn.textContent = '💬 신청 내용 전송하고 카톡 열기';
+    btn.textContent = '💬 신청하고 카톡 열기';
     updateSummary();
 
     var title = document.getElementById('doneTitle');
