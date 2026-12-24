@@ -152,6 +152,7 @@ select.input {
 .seg button[aria-pressed="true"] { background: var(--primary-deep); border-color: var(--primary-deep); color: #FFFFFF; box-shadow: 0 4px 12px rgba(31, 111, 178, 0.22); }
 .date-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; }
 .leap { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 15.5px; font-weight: 700; color: var(--ink-body); min-height: 44px; }
+.leap[hidden] { display: none; }
 .leap input { width: 20px; height: 20px; accent-color: var(--primary); }
 .field-note { font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); margin: 2px 0 14px; }
 .error { background: #FFF1EE; border: 1.5px solid #F2B8A8; color: #A4341F; border-radius: 12px; padding: 10px 13px; font-size: 15px; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
@@ -991,7 +992,7 @@ function productTextLines(r) {
   out.push('피할 점:');
   p.avoid.forEach(function (x) { out.push('- ' + x); });
   out.push('다음 단계 약속: ' + p.next);
-  out.push('일간 포인트: ' + p.stemTip);
+  out.push('일간 제안 팁: ' + p.stemTip);
   return out;
 }
 function bizTextLines(r) {
@@ -1776,7 +1777,7 @@ function computeReport(input) {
     html += '<div><dt>강조할 점</dt><dd><ul>' + p.emphasize.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd></div>';
     html += '<div><dt>피할 점</dt><dd><ul>' + p.avoid.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd></div>';
     html += '<div><dt>다음 단계 약속</dt><dd>' + esc(p.next) + '</dd></div>';
-    html += '<div><dt>일간 포인트</dt><dd>' + esc(p.stemTip) + '</dd></div>';
+    html += '<div><dt>일간 제안 팁</dt><dd>' + esc(p.stemTip) + '</dd></div>';
     html += '</dl></div>';
 
     /* 3) 비즈니스(부업·파트너) 전달 방향 */
@@ -1787,7 +1788,7 @@ function computeReport(input) {
     html += '<div class="dir-box' + (!recBiz ? ' is-rec' : '') + '"><p class="dir-name">체험 먼저</p><p class="dir-desc">3일·10일 체험으로 신뢰를 쌓은 뒤 연결</p>' + (!recBiz ? '<span class="rec-badge">추천</span>' : '') + '</div>';
     html += '<div class="dir-box' + (recBiz ? ' is-rec' : '') + '"><p class="dir-name">부업·브랜딩 우선</p><p class="dir-desc">부업·브랜드 기회를 먼저 연결</p>' + (recBiz ? '<span class="rec-badge">추천</span>' : '') + '</div>';
     html += '</div>';
-    html += '<p class="coach-dir-text">이 분께 추천하는 연결 방향은 <strong>' + esc(dirCopula) + '</strong> ' + esc(b.why) + '</p>';
+    html += '<p class="coach-dir-text">이 분께 추천하는 연결 방향은 <strong>' + esc(dirCopula) + '</strong>. ' + esc(b.why) + '</p>';
     html += '<dl class="facts" style="margin-top:10px;">';
     html += '<div><dt>추천 접근 순서</dt><dd><ol>' + b.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></dd></div>';
     html += '<div><dt>오프닝 멘트</dt><dd>' + b.openings.map(function (o) { return '<p class="coach-quote">“' + esc(o) + '”</p>'; }).join('') + '</dd></div>';
